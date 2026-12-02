@@ -1,0 +1,5 @@
+@page "/academics"
+@inject UniversityHub.Services.UniversityService Service
+@using UniversityHub.Models
+<PageTitle>Academics</PageTitle><div class="toolbar"><div><span class="eyebrow">ACADEMIC STRUCTURE</span><h2>Departments & programs</h2><p>Organize the programs offered by your university.</p></div></div><div class="cards">@foreach(var p in programs){<div class="program-card"><span class="program-mark">@p.Code[..Math.Min(2,p.Code.Length)]</span><div><h3>@p.Name</h3><p>@p.Code</p></div><span class="arrow">→</span></div>}</div>
+@code {private List<ProgramEntity> programs=[];protected override async Task OnInitializedAsync()=>programs=await Service.Programs();}
